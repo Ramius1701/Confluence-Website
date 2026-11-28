@@ -51,7 +51,7 @@ nav: viewer
         <div class="card"><h3>Legacy toggles</h3><p>Prefer the old layout for a window? Switch any redesigned window back to the legacy UI.</p></div>
         <div class="card"><h3>Creator tools</h3><p>Building and land tools, photo tools, auto hover height and plenty of quality-of-life touches.</p></div>
         <div class="card"><h3>Grid status</h3><p>Shows the grid's status feed and flags new entries, so residents know when something is up.</p></div>
-        <div class="card"><h3>Secure logins</h3><p>Logs in to grids over HTTPS, and asks before a login is passed on to another server.</p></div>
+        <div class="card"><h3>Secure logins</h3><p>Logs in to grids over HTTPS, picks up a grid's advertised secure address, and keeps an HTTPS login when the grid info refreshes. A mistyped <code>https://</code> on a plain port gets a plain explanation, not a bare network error.</p></div>
         <div class="card"><h3>Signed updates</h3><p>On Windows it installs only updates signed by the project's own release workflow.</p></div>
         <div class="card"><h3>Fifteen languages</h3><p>From German and Japanese to Ukrainian and both Chinese scripts, built on the community's translations.</p></div>
       </div>
@@ -59,6 +59,22 @@ nav: viewer
   </section>
 
   <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow">Next release</span>
+      <h2>Coming in 0.9.13</h2>
+      <p class="section-intro">Already on the main branch, with much of it in the current <a href="downloads.html#viewer">beta</a>.</p>
+      <div class="grid two">
+        <div class="card"><h3>Ray tracing: Deluxe (RT)</h3><p>On cards with ray tracing, shadows from the sun, the moon and lamps are traced exactly, coloured glass tints the light, and light bounces into rooms. A quality setting fits it to smaller cards.</p></div>
+        <div class="card"><h3>Windows outside the viewer</h3><p>Send Conversations, the inventory or any window to a screen of its own and bring it back, with drag and drop still working between them. Voice can play on its own output device.</p></div>
+        <div class="card"><h3>Your own interface</h3><p>Build the interface from blocks and drawers and save layouts to switch between, with undo and redo while you edit.</p></div>
+        <div class="card"><h3>A richer world</h3><p>Volumetric fog, sun and moon rays, soft sun shadows and planet curvature, plus a faster JPEG 2000 texture decoder written in Rust.</p></div>
+        <div class="card"><h3>LiveMesh and photo filters</h3><p>LiveMesh is rebuilt with live thumbnails, Quick look, a weight bend test and Undo. Photo filters become cards you drag, from a catalogue that previews each effect.</p></div>
+        <div class="card"><h3>Inspect and Area Search</h3><p>Redesigned, with a 3D view of what you're looking at and a 360-degree mode for what's around you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="split">
         <figure>
