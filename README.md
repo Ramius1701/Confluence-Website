@@ -51,7 +51,7 @@ Project logs, agent instructions and internal assessments are left out on purpos
 ## Downloads
 
 `src/pages/downloads.html` holds a `{{downloads:<project key>}}` tag per project. The build fills it with that
-project's latest release, plus a newer beta or pre-release when there is one, read from the GitHub releases API
+project's latest release, plus the newest beta or pre-release when its version is ahead of it, read from the GitHub releases API
 (public, no sign-in). Only tags starting `v<digit>` count, so packs such as `ffmpeg-1` stay off. Which files are
 listed, and their labels, come from each project's `releases.files` in `site.json` (matched by filename ending); a
 `.sha256` file beside one is linked as its checksum.

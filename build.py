@@ -161,6 +161,17 @@ def release_block(rel, files):
             f'<a class="notes" href="{esc(rel["url"])}">Release notes</a></div>{files_html}</div>')
 
 
+def version_key(tag):
+    """v0.9.14-beta.20261128.1 -> ((0, 9, 14), 0, (20261128, 1)); a release sorts after its own pre-releases."""
+    m = re.match(r"v(\d+(?:\.\d+)*)(?:-[A-Za-z]*\.?([\d.]*))?", tag)
+    if not m:
+        return ((), 0, ())
+    nums = tuple(int(x) for x in m.group(1).split("."))
+    if m.group(2) is None:
+        return (nums, 1, ())
+    return (nums, 0, tuple(int(x) for x in m.group(2).split(".") if x))
+
+
 def project_downloads(project, releases):
     """The latest release, plus a newer pre-release or beta when there is one."""
     cfg = project.get("releases") or {}
@@ -173,8 +184,11 @@ def project_downloads(project, releases):
         return '<p class="muted">No packaged release yet.</p>'
     stable = next((r for r in rels if not r["prerelease"]), None)
     shown = [stable] if stable else []
-    if rels[0] is not stable:
-        shown.append(rels[0])
+    # The newest pre-release by version, shown when it is ahead of the stable one (a beta can be published before
+    # the stable release of the version below it, so dates alone don't tell).
+    pre = max((r for r in rels if r["prerelease"]), key=lambda r: version_key(r["tag"]), default=None)
+    if pre and (not stable or version_key(pre["tag"]) > version_key(stable["tag"])):
+        shown.append(pre)
     blocks = "".join(release_block(r, cfg.get("files", [])) for r in shown)
     return f'{blocks}<p class="all-releases"><a href="{all_url}">All releases &rarr;</a></p>'
 
