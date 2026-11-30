@@ -77,7 +77,7 @@ tls_key = "tls\\privkey.pem"</code></pre>
   <section>
     <div class="wrap">
       <h2>Status</h2>
-      <p class="section-intro">Released as 0.1.2. A release claims only what has been tested and ticked off in the project's testing checklist.</p>
+      <p class="section-intro">Released as 0.1.8 on 30 November, the same build that runs live; upgrading from 0.1.2 is just a new exe, with the same config. A release claims only what has been tested and ticked off in the project's testing checklist.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Area</th><th>Status</th><th>Detail</th></tr></thead>
@@ -85,7 +85,8 @@ tls_key = "tls\\privkey.pem"</code></pre>
             <tr><td>Spatial voice</td><td><span class="pill ok">Confirmed</span></td><td>With real viewers and real people in different countries (New Zealand and Indiana, USA)</td></tr>
             <tr><td>Whole-grid use</td><td><span class="pill ok">In use</span></td><td>Running a live grid's regions on WebRTC only, with Vivox fully replaced</td></tr>
             <tr><td>TURN relay</td><td><span class="pill ok">Done</span></td><td>Offered to viewers as a relay of last resort</td></tr>
-            <tr><td>Mixer timing</td><td><span class="pill ok">Improved</span></td><td>Since 0.1.2: a steady 20 ms mix on Windows and a higher process priority, so a busy host doesn't stall voices</td></tr>
+            <tr><td>Mixer timing</td><td><span class="pill ok">Improved</span></td><td>A steady 20 ms mix on Windows and a higher process priority, so a busy host doesn't stall voices</td></tr>
+            <tr><td>Stereo panning</td><td><span class="pill ok">Fixed</span></td><td>Voices pan with the listener's own axes: a speaker in front is centred, not hard right</tr>
             <tr><td>Group and person-to-person calls</td><td><span class="pill wip">Testing</span></td><td>Next on the checklist</td></tr>
             <tr><td>Shared secret on the region port</td><td><span class="pill info">Planned</span></td><td>Needs a matching change on the region side first</td></tr>
           </tbody>
