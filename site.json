@@ -60,6 +60,7 @@
         { "group": "More",            "path": "docs/RLVA.md",       "slug": "rlva",            "title": "RLVa",                           "summary": "Which RLVa command families are implemented." },
         { "group": "More",            "path": "docs/VR.md",         "slug": "vr",              "title": "VR scene viewing (experimental)","summary": "Looking around the world in a VR headset." },
         { "group": "More",            "path": "docs/VR_WINDOWS.md", "slug": "vr-windows",      "title": "VR on Windows",                  "summary": "Setting up VR viewing on Windows." },
+        { "group": "More",            "path": "docs/DLSS.md",       "slug": "dlss",            "title": "NVIDIA DLSS (optional build)",   "summary": "Building the viewer with DLSS super resolution, and getting NVIDIA's files." },
         { "group": "More",            "path": "docs/DEV_TOOLBOX.md","slug": "dev-toolbox",     "title": "Dev Toolbox",                    "summary": "The viewer's debug tools, gathered in one window." },
         { "group": "More",            "path": "docs/TRANSLATING.md","slug": "translating",     "title": "Translating",                    "summary": "Adding or improving a language for the viewer's interface." }
       ]
