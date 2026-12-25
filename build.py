@@ -136,17 +136,19 @@ def nice_date(iso):
     return f"{d.day} {d:%B %Y}"
 
 
-def release_block(rel, files):
+def release_block(rel, files, older=()):
+    """One release and its files. A system it has no file for (yet) gets the one from the newest of the
+    older releases that has it, marked with that version."""
     esc = html.escape
-    by_name = {a["name"]: a for a in rel["assets"]}
     rows = []
     for f in files:
-        a = next((a for a in rel["assets"] if a["name"].endswith(f["ends"])), None)
+        src, a = next(((r, a) for r in (rel, *older) for a in r["assets"] if a["name"].endswith(f["ends"])), (None, None))
         if not a:
             continue
-        sha = by_name.get(a["name"] + ".sha256")
+        label = f["label"] if src is rel else f'{f["label"]}: still {src["tag"]}'
+        sha = next((x for x in src["assets"] if x["name"] == a["name"] + ".sha256"), None)
         sha_link = f' &middot; <a href="{esc(sha["url"])}">SHA-256</a>' if sha else ""
-        rows.append(f'<li><a class="dl" href="{esc(a["url"])}"><strong>{esc(f["label"])}</strong>'
+        rows.append(f'<li><a class="dl" href="{esc(a["url"])}"><strong>{esc(label)}</strong>'
                     f'<span>{esc(a["name"])}</span></a><span class="dl-meta">{human_size(a["size"])}{sha_link}</span></li>')
     if not rel["prerelease"]:
         pill = '<span class="pill ok">Latest</span>'
@@ -189,7 +191,10 @@ def project_downloads(project, releases):
     pre = max((r for r in rels if r["prerelease"]), key=lambda r: version_key(r["tag"]), default=None)
     if pre and (not stable or version_key(pre["tag"]) > version_key(stable["tag"])):
         shown.append(pre)
-    blocks = "".join(release_block(r, cfg.get("files", [])) for r in shown)
+    older = sorted((r for r in rels if stable and not r["prerelease"]
+                    and version_key(r["tag"]) < version_key(stable["tag"])),
+                   key=lambda r: version_key(r["tag"]), reverse=True)
+    blocks = "".join(release_block(r, cfg.get("files", []), older if r is stable else ()) for r in shown)
     return f'{blocks}<p class="all-releases"><a href="{all_url}">All releases &rarr;</a></p>'
 
 
